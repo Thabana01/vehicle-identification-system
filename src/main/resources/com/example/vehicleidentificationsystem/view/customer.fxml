@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vehicleidentificationsystem.controller.CustomerController" spacing="10" style="-fx-padding: 15;">
+
+    <!-- Search Section -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search by name, email, or phone..." HBox.hgrow="ALWAYS"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="button-info"/>
+        <Button text="Clear" onAction="#handleClearSearch" styleClass="button"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="button-success"/>
+    </HBox>
+
+    <!-- Customer Table -->
+    <TableView fx:id="customerTable" prefHeight="400" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Name" fx:id="custNameCol" prefWidth="150"/>
+            <TableColumn text="Email" fx:id="custEmailCol" prefWidth="200"/>
+            <TableColumn text="Phone" fx:id="custPhoneCol" prefWidth="120"/>
+            <TableColumn text="Address" fx:id="custAddressCol" prefWidth="200"/>
+            <TableColumn text="License Number" fx:id="licenseCol" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button text="Add Customer" onAction="#handleAddCustomer" styleClass="button-success"/>
+        <Button text="Edit Customer" onAction="#handleEditCustomer" styleClass="button-info"/>
+        <Button text="Delete Customer" onAction="#handleDeleteCustomer" styleClass="button-danger"/>
+        <Button text="View Vehicles" onAction="#handleViewVehicles" styleClass="button"/>
+    </HBox>
+</VBox>

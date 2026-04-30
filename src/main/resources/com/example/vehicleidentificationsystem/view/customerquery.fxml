@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<TabPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.example.vehicleidentificationsystem.controller.CustomerQueryController"
+         tabClosingPolicy="UNAVAILABLE">
+
+    <!-- Submit Query Tab -->
+    <Tab text="Submit Query" closable="false">
+        <VBox spacing="15" styleClass="dashboard-container">
+
+            <Label text="Submit New Query" styleClass="label-title"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 20;">
+                <Label text="Select Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="vehicleCombo" promptText="Select Vehicle" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300"/>
+
+                <Label text="Customer Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="customerNameField" promptText="Enter your name" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300"/>
+
+                <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="emailField" promptText="Enter your email" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300"/>
+
+                <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="phoneField" promptText="Enter your phone" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+
+                <Label text="Your Query:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextArea fx:id="queryArea" promptText="Describe your question or concern..." GridPane.columnIndex="1" GridPane.rowIndex="4" prefHeight="100" prefWidth="300"/>
+
+                <Button text="Submit Query" onAction="#handleSubmitQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="5" maxWidth="200"/>
+            </GridPane>
+        </VBox>
+    </Tab>
+
+    <!-- My Queries Tab -->
+    <Tab text="My Queries" closable="false">
+        <VBox spacing="15" styleClass="dashboard-container">
+
+            <!-- Search Section -->
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search by vehicle or query..." HBox.hgrow="ALWAYS"/>
+                <Button text="Search" onAction="#handleSearch" styleClass="button-info"/>
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="button-success"/>
+            </HBox>
+
+            <!-- Queries Table -->
+            <Label text="Your Queries Status" styleClass="label-subtitle"/>
+            <TableView fx:id="queryTable" prefHeight="400" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="Date" fx:id="dateCol" prefWidth="100"/>
+                    <TableColumn text="Vehicle" fx:id="vehicleCol" prefWidth="120"/>
+                    <TableColumn text="Query" fx:id="queryCol" prefWidth="250"/>
+                    <TableColumn text="Response" fx:id="responseCol" prefWidth="250"/>
+                    <TableColumn text="Status" fx:id="statusCol" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Admin: Manage Queries Tab (Only visible for admin) -->
+    <Tab text="Manage Queries" closable="false">
+        <VBox spacing="15" styleClass="dashboard-container">
+
+            <Label text="Pending Customer Queries" styleClass="label-title"/>
+
+            <!-- Pending Queries Table -->
+            <TableView fx:id="pendingTable" prefHeight="300" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="Date" fx:id="pendingDateCol" prefWidth="100"/>
+                    <TableColumn text="Customer" fx:id="customerCol" prefWidth="150"/>
+                    <TableColumn text="Vehicle" fx:id="pendingVehicleCol" prefWidth="120"/>
+                    <TableColumn text="Query" fx:id="pendingQueryCol" prefWidth="300"/>
+                    <TableColumn text="Status" fx:id="pendingStatusCol" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <!-- Response Section -->
+            <TitledPane text="Respond to Selected Query" expanded="true">
+                <GridPane hgap="15" vgap="15" style="-fx-padding: 15;">
+                    <Label text="Query:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextArea fx:id="selectedQueryArea" editable="false" prefHeight="80" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Response:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextArea fx:id="responseArea" promptText="Enter your response here..." prefHeight="80" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Button text="Send Response" onAction="#handleRespondToQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="200"/>
+                </GridPane>
+            </TitledPane>
+        </VBox>
+    </Tab>
+</TabPane>

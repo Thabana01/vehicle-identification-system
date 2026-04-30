@@ -1,0 +1,478 @@
+/* styles.css - Green, Grey, White theme for Vehicle Identification System */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, "Helvetica Neue", sans-serif;
+    -fx-background-color: #f0f2f5;
+}
+
+/* ==================== MENU BAR ==================== */
+.menu-bar {
+    -fx-background-color: #2c3e2c;
+    -fx-border-color: #1a2a1a;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 2 0 2 0;
+}
+
+.menu-bar .menu {
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #4a6e4a;
+}
+
+.menu-bar .menu:showing {
+    -fx-background-color: #4a6e4a;
+}
+
+/* ==================== DROPDOWN MENU ITEMS - DARK BACKGROUND ==================== */
+.menu-item {
+    -fx-background-color: #2c3e2c;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.menu-item .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+}
+
+.menu-item:hover {
+    -fx-background-color: #4a6e4a;
+}
+
+.menu-item:hover .label {
+    -fx-text-fill: #ffffff;
+}
+
+/* Dropdown box background - DARK */
+.context-menu {
+    -fx-background-color: #2c3e2c;
+    -fx-border-color: #1a2a1a;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-padding: 5 0 5 0;
+}
+
+/* Separator line in menu */
+.menu-separator .line {
+    -fx-border-color: #4a6e4a;
+    -fx-border-width: 1px;
+}
+
+/* ==================== TAB PANE - FIXED VISIBILITY ==================== */
+.tab-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 5 0 0 0;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #e0e0e0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #d0d0d0;
+    -fx-padding: 8px 20px;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #333333;
+    -fx-font-weight: normal;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #4a6e4a;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #4a6e4a;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* ==================== BUTTONS ==================== */
+.button {
+    -fx-background-color: #4a6e4a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 0, 1);
+}
+
+.button:hover {
+    -fx-background-color: #3a5a3a;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0, 0, 2);
+}
+
+.button:pressed {
+    -fx-background-color: #2a4a2a;
+}
+
+.button-danger {
+    -fx-background-color: #c0392b;
+}
+
+.button-danger:hover {
+    -fx-background-color: #a93226;
+}
+
+.button-success {
+    -fx-background-color: #27ae60;
+}
+
+.button-success:hover {
+    -fx-background-color: #229954;
+}
+
+.button-warning {
+    -fx-background-color: #e67e22;
+}
+
+.button-warning:hover {
+    -fx-background-color: #d35400;
+}
+
+.button-info {
+    -fx-background-color: #3498db;
+}
+
+.button-info:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* ==================== TABLE VIEW ==================== */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #4a6e4a;
+}
+
+.table-view .column-header {
+    -fx-background-color: #4a6e4a;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8px;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e8f5e9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #4a6e4a;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+.table-cell {
+    -fx-padding: 8px;
+}
+
+/* ==================== TEXT FIELDS ==================== */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-padding: 6px;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #4a6e4a;
+    -fx-border-width: 2px;
+}
+
+.text-area {
+    -fx-wrap-text: true;
+}
+
+/* ==================== LABELS ==================== */
+.label {
+    -fx-text-fill: #333333;
+}
+
+.label-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e2c;
+}
+
+.label-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+/* ==================== SCROLL PANE ==================== */
+.scroll-pane {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: white;
+}
+
+/* ==================== SCROLL BAR ==================== */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: #e0e0e0;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #4a6e4a;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #3a5a3a;
+}
+
+/* ==================== PROGRESS BAR ==================== */
+.progress-bar {
+    -fx-accent: #4a6e4a;
+    -fx-background-color: #e0e0e0;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #4a6e4a;
+}
+
+/* ==================== PROGRESS INDICATOR ==================== */
+.progress-indicator {
+    -fx-progress-color: #4a6e4a;
+}
+
+.progress-indicator .indicator {
+    -fx-background-color: #e0e0e0;
+}
+
+.progress-indicator .percentage {
+    -fx-fill: #333333;
+}
+
+/* ==================== PAGINATION ==================== */
+.pagination {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 10px;
+}
+
+.pagination .button {
+    -fx-background-color: #4a6e4a;
+    -fx-text-fill: white;
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-cursor: hand;
+}
+
+.pagination .button:hover {
+    -fx-background-color: #3a5a3a;
+}
+
+/* ==================== TITLED PANE ==================== */
+.titled-pane {
+    -fx-text-fill: #333333;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #e0e0e0;
+    -fx-border-color: #cccccc;
+    -fx-cursor: hand;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: #2c3e2c;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+}
+
+/* ==================== SEPARATOR ==================== */
+.separator .line {
+    -fx-border-color: #cccccc;
+}
+
+/* ==================== DIALOG ==================== */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #2c3e2c;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #4a6e4a;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #3a5a3a;
+}
+
+/* ==================== STATISTICS CARDS ==================== */
+.stat-card {
+    -fx-background-color: white;
+    -fx-padding: 15px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e2c;
+}
+
+.stat-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+/* ==================== DASHBOARD ==================== */
+.dashboard-container {
+    -fx-background-color: #f0f2f5;
+    -fx-padding: 20px;
+}
+
+.events-container {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 15px;
+}
+
+/* ==================== TOOLTIP ==================== */
+.tooltip {
+    -fx-background-color: #2c3e2c;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 4px;
+}
+
+/* ==================== COMBO BOX POPUP ==================== */
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #cccccc;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #4a6e4a;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #3a5a3a;
+    -fx-text-fill: white;
+}
+
+/* ==================== DATE PICKER ==================== */
+.date-picker .arrow-button {
+    -fx-background-color: #4a6e4a;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #3a5a3a;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #4a6e4a;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .cell:hover {
+    -fx-background-color: #e8f5e9;
+}
+
+.date-picker-popup .cell:focused {
+    -fx-background-color: #4a6e4a;
+}
+/* ==================== FOOTER STYLES ==================== */
+.footer-container {
+    -fx-background-color: #ffffff;
+}
+
+.separator .line {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+}
+
+.status-bar {
+    -fx-background-color: #fafafa;
+}
+
+.status-text {
+    -fx-text-fill: #666666;
+    -fx-font-size: 11px;
+}
+
+.status-indicator {
+    -fx-fill: #27ae60;
+}
+/* ==================== ROOT BACKGROUND ==================== */
+.root {
+    -fx-background-image: url('/com/example/vehicleidentificationsystem/images/background1.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}

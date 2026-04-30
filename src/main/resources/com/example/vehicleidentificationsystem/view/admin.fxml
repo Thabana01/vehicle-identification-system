@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vehicleidentificationsystem.controller.AdminController"
+      spacing="10" styleClass="dashboard-container">
+
+    <!-- Statistics Cards -->
+    <HBox spacing="15">
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Users" styleClass="stat-label"/>
+            <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Active Users" styleClass="stat-label"/>
+            <Label fx:id="activeUsersLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #27ae60;"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Admins" styleClass="stat-label"/>
+            <Label fx:id="adminCountLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #2c3e2c;"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Police" styleClass="stat-label"/>
+            <Label fx:id="policeCountLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #2980b9;"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Workshop" styleClass="stat-label"/>
+            <Label fx:id="workshopCountLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #e67e22;"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Customers" styleClass="stat-label"/>
+            <Label fx:id="customerCountLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #3498db;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Search Section -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search by username, name, email..." HBox.hgrow="ALWAYS"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="button-info"/>
+        <Button text="Clear" onAction="#handleClearSearch" styleClass="button"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="button-success"/>
+    </HBox>
+
+    <!-- User Table -->
+    <TableView fx:id="userTable" prefHeight="400" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Username" fx:id="usernameCol" prefWidth="120"/>
+            <TableColumn text="Full Name" fx:id="fullNameCol" prefWidth="180"/>
+            <TableColumn text="Email" fx:id="emailCol" prefWidth="200"/>
+            <TableColumn text="Phone" fx:id="phoneCol" prefWidth="100"/>
+            <TableColumn text="Role" fx:id="roleCol" prefWidth="100"/>
+            <TableColumn text="Status" fx:id="statusCol" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button text="Add User" onAction="#handleAddUser" styleClass="button-success"/>
+        <Button text="Edit User" onAction="#handleEditUser" styleClass="button-info"/>
+        <Button text="Reset Password" onAction="#handleResetPassword" styleClass="button-warning"/>
+        <Button text="Enable/Disable" onAction="#handleToggleStatus" styleClass="button"/>
+        <Button text="Delete User" onAction="#handleDeleteUser" styleClass="button-danger"/>
+    </HBox>
+
+
+</VBox>

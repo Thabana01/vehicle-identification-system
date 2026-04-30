@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vehicleidentificationsystem.controller.MainController"
+      spacing="0" VBox.vgrow="ALWAYS">
+
+
+    <MenuBar VBox.vgrow="NEVER" maxWidth="Infinity">
+        <Menu text="File">
+            <MenuItem text="Logout" onAction="#handleLogout"/>
+            <SeparatorMenuItem/>
+            <MenuItem text="Exit" onAction="#handleExit"/>
+        </Menu>
+        <Menu text="Manage">
+            <MenuItem text="Vehicles" onAction="#handleManageVehicles"/>
+            <MenuItem text="Customers" onAction="#handleManageCustomers"/>
+            <MenuItem text="Service Records" onAction="#handleManageServices"/>
+            <MenuItem text="Police Reports" onAction="#handleManagePolice"/>
+            <MenuItem text="Insurance Policies" onAction="#handleManageInsurance"/>
+            <MenuItem text="Customer Queries" onAction="#handleManageQueries"/>
+        </Menu>
+        <Menu text="Admin">
+            <MenuItem text="User Management" onAction="#handleManageUsers"/>
+            <MenuItem text="System Settings" onAction="#handleSystemSettings"/>
+        </Menu>
+        <Menu text="Reports">
+            <MenuItem text="Vehicle Summary" onAction="#handleVehicleReport"/>
+            <MenuItem text="Violation Summary" onAction="#handleViolationReport"/>
+            <MenuItem text="Service History" onAction="#handleServiceReport"/>
+            <MenuItem text="Insurance Report" onAction="#handleInsuranceReport"/>
+        </Menu>
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#showAbout"/>
+        </Menu>
+    </MenuBar>
+
+
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-border-color: none;">
+
+        <VBox spacing="10" styleClass="dashboard-container">
+
+            <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+
+
+                <Tab text="Dashboard" closable="false">
+                    <VBox spacing="20" styleClass="dashboard-container" VBox.vgrow="ALWAYS">
+
+                        <Label text="System Dashboard" styleClass="label-title"/>
+
+
+                        <HBox spacing="30" styleClass="stats-container">
+                            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label fx:id="systemLoadLabel" text="System Load: 75%" styleClass="stat-label"/>
+                                <ProgressBar fx:id="systemLoadProgress" progress="0.75" prefWidth="200" styleClass="progress-bar"/>
+                            </VBox>
+                            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label text="Database Connection" styleClass="stat-label"/>
+                                <ProgressIndicator fx:id="dbProgress" progress="0.0"/>
+                            </VBox>
+                            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label fx:id="dataSyncLabel" text="Data Sync: 45%" styleClass="stat-label"/>
+                                <ProgressBar fx:id="dataSyncProgress" progress="0.45" prefWidth="200" styleClass="progress-bar"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Statistics Cards -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" styleClass="stat-card" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label text="Total Vehicles" styleClass="stat-label"/>
+                                <Label fx:id="totalVehiclesLabel" text="0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox spacing="8" styleClass="stat-card" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label text="Total Customers" styleClass="stat-label"/>
+                                <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox spacing="8" styleClass="stat-card" alignment="CENTER" HBox.hgrow="ALWAYS">
+                                <Label text="Active Violations" styleClass="stat-label"/>
+                                <Label fx:id="activeViolationsLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #c0392b;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Label text="System Events" styleClass="label-subtitle"/>
+
+                        <ScrollPane fx:id="eventScrollPane" prefHeight="300" VBox.vgrow="ALWAYS">
+                            <VBox fx:id="eventContainer" spacing="2" styleClass="events-container">
+
+                            </VBox>
+                        </ScrollPane>
+
+                        <Pagination fx:id="eventPagination" pageCount="5" maxPageIndicatorCount="5"/>
+                    </VBox>
+                </Tab>
+
+                <!-- Vehicle Management Tab -->
+                <Tab text="Vehicle Management" closable="false">
+                    <fx:include source="vehicle.fxml"/>
+                </Tab>
+
+                <!-- Customer Management Tab -->
+                <Tab text="Customer Management" closable="false">
+                    <fx:include source="customer.fxml"/>
+                </Tab>
+
+                <!-- Police Module Tab -->
+                <Tab text="Police Module" closable="false">
+                    <fx:include source="police.fxml"/>
+                </Tab>
+
+                <!-- Workshop Module Tab -->
+                <Tab text="Workshop Module" closable="false">
+                    <fx:include source="workshop.fxml"/>
+                </Tab>
+
+                <!-- Insurance Module Tab -->
+                <Tab text="Insurance Module" closable="false">
+                    <fx:include source="insurance.fxml"/>
+                </Tab>
+
+                <!-- Customer Queries Tab -->
+                <Tab text="Customer Queries" closable="false">
+                    <fx:include source="customerquery.fxml"/>
+                </Tab>
+
+                <!-- Admin Module Tab -->
+                <Tab text="Admin Module" closable="false">
+                    <fx:include source="admin.fxml"/>
+                </Tab>
+
+            </TabPane>
+
+            <!-- Animated Button Row -->
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 20 5 20;">
+                <Button fx:id="animatedButton" text="System Status" onAction="#handleAnimatedButton" styleClass="button-info"/>
+            </HBox>
+
+            <!-- Footer - Full Width -->
+            <VBox VBox.vgrow="NEVER">
+                <Separator style="-fx-padding: 0; -fx-background-color: #2d5a2d; -fx-pref-height: 2;">
+                    <padding>
+                        <Insets top="0" bottom="0"/>
+                    </padding>
+                </Separator>
+
+                <HBox alignment="CENTER" style="-fx-padding: 12 20 12 20; -fx-background-color: #1a3a1a;"
+                      maxWidth="Infinity" HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="copyrightLabel" text="2026 Vehicle Identification System"
+                           style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+
+                    <Label text="|" style="-fx-text-fill: #2d5a2d; -fx-font-size: 11px; -fx-padding: 0 10 0 10;"/>
+
+                    <Label text="Developed by: Five Star Rising"
+                           style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+
+                    <Label text="|" style="-fx-text-fill: #2d5a2d; -fx-font-size: 11px; -fx-padding: 0 10 0 10;"/>
+
+                    <Label fx:id="developerLabel" text="Version 2.0"
+                           style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+
+                    <Label text="|" style="-fx-text-fill: #2d5a2d; -fx-font-size: 11px; -fx-padding: 0 10 0 10;"/>
+
+                    <Label fx:id="userInfoLabel" text=""
+                           style="-fx-text-fill: #a8c9a8; -fx-font-size: 11px; -fx-font-style: italic;"
+                           visible="false"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

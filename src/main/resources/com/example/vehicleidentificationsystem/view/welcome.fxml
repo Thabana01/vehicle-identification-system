@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.DropShadow?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vehicleidentificationsystem.controller.WelcomeController"
+      spacing="0" VBox.vgrow="ALWAYS">
+
+    <!-- Top Navigation Bar - Full Width -->
+    <VBox VBox.vgrow="NEVER">
+        <HBox style="-fx-background-color: #1a3a1a; -fx-padding: 15 50;"
+              alignment="CENTER_LEFT" spacing="30" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+
+            <Label text="VEHICLE IDENTIFICATION SYSTEM"
+                   style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;"
+                   HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER_RIGHT" spacing="20">
+                <Button fx:id="homeButton" text="Home" onAction="#handleHome"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8e6c9; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                <Button fx:id="featuresButton" text="Features" onAction="#handleFeatures"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8e6c9; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                <Button fx:id="contactButton" text="Contact" onAction="#handleContact"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8e6c9; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                <Button fx:id="loginButton" text="Login" onAction="#handleLogin"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8 25; -fx-cursor: hand;"
+                        prefWidth="100"/>
+            </HBox>
+        </HBox>
+        <Separator style="-fx-background-color: #2d5a2d; -fx-pref-height: 2;"/>
+    </VBox>
+
+    <!-- Scrollable Content - Footer will move with scroll -->
+    <ScrollPane fx:id="mainScrollPane" style="-fx-background-color: #f0f2f5; -fx-background: #f0f2f5;"
+                fitToWidth="true" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="0" style="-fx-background-color: #f0f2f5;">
+
+            <!-- Hero Section -->
+            <VBox alignment="CENTER" spacing="25" style="-fx-padding: 80 40 80 40; -fx-background-color: #f0f2f5;">
+                <Label text="Vehicle Identification System"
+                       style="-fx-font-size: 52px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"
+                       wrapText="true" textAlignment="CENTER"/>
+
+                <Label text="Complete Vehicle Management Solution for Government, Police, and Private Organizations"
+                       style="-fx-font-size: 18px; -fx-text-fill: #555555;"
+                       wrapText="true" textAlignment="CENTER"/>
+
+                <Button fx:id="loginButton" text="GET STARTED" onAction="#handleLogin"
+                        style="-fx-background-color: #2d5a2d; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 14 45; -fx-background-radius: 30; -fx-cursor: hand;"
+                        prefWidth="220" prefHeight="50">
+                    <effect>
+                        <DropShadow color="#2d5a2d" radius="8" spread="0.2"/>
+                    </effect>
+                </Button>
+            </VBox>
+
+            <!-- Features Section Title -->
+            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40 40 30 40; -fx-background-color: #f8f9fa;">
+                <Label text="System Features" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                <Label text="Comprehensive modules to manage all aspects of vehicle identification"
+                       style="-fx-font-size: 16px; -fx-text-fill: #666666;" textAlignment="CENTER"/>
+            </VBox>
+
+            <!-- Features Grid -->
+            <GridPane hgap="25" vgap="25" alignment="CENTER" style="-fx-padding: 20 50 60 50; -fx-background-color: #f8f9fa;">
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Vehicle Management" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Complete vehicle registration, ownership tracking, and status monitoring" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Police Module" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Record violations, issue fines, and track police reports" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Workshop Module" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Service history, maintenance records, and workshop management" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Insurance Module" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Manage insurance policies, track expiry dates, and coverage" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Customer Management" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Customer profiles, vehicle ownership, and query management" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);"
+                      maxWidth="350" minWidth="280" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Label text="Reports and Analytics" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a3a1a;"/>
+                    <Label text="Generate comprehensive reports and system analytics" style="-fx-font-size: 13px; -fx-text-fill: #666666;" wrapText="true"/>
+                </VBox>
+            </GridPane>
+
+            <!-- CTA Section -->
+            <VBox alignment="CENTER" spacing="20" style="-fx-padding: 60 40; -fx-background-color: #1a3a1a;">
+                <Label text="Ready to Get Started?" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+                <Label text="Join thousands of users managing their vehicle records efficiently" style="-fx-font-size: 16px; -fx-text-fill: #c8e6c9;"/>
+                <Button text="LOGIN TO YOUR ACCOUNT" onAction="#handleLogin"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 12 45; -fx-background-radius: 30; -fx-cursor: hand;"
+                        prefWidth="260" prefHeight="48"/>
+            </VBox>
+
+            <!-- Footer - Now inside ScrollPane (moves with content, not fixed) -->
+            <VBox VBox.vgrow="NEVER">
+                <Separator style="-fx-background-color: #2d5a2d; -fx-pref-height: 2;"/>
+                <HBox alignment="CENTER" spacing="20" style="-fx-padding: 15; -fx-background-color: #1a3a1a;"
+                      maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                    <Label text="2026 Vehicle Identification System" style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+                    <Label text="|" style="-fx-text-fill: #2d5a2d;"/>
+                    <Label text="Developed by: Five Star Rising" style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+                    <Label text="|" style="-fx-text-fill: #2d5a2d;"/>
+                    <Label text="Version 2.0" style="-fx-text-fill: #c8e6c9; -fx-font-size: 11px;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

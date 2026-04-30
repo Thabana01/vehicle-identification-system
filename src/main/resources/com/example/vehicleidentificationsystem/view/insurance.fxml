@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vehicleidentificationsystem.controller.InsuranceController"
+      spacing="10" styleClass="dashboard-container">
+
+    <!-- Insurance Stats -->
+    <HBox spacing="15">
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Policies" styleClass="stat-label"/>
+            <Label fx:id="totalPoliciesLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Active Policies" styleClass="stat-label"/>
+            <Label fx:id="activePoliciesLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #27ae60;"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Expired Policies" styleClass="stat-label"/>
+            <Label fx:id="expiredPoliciesLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #c0392b;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Insurance Table -->
+    <TableView fx:id="insuranceTable" prefHeight="400" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Policy Number" fx:id="policyCol" prefWidth="150"/>
+            <TableColumn text="Vehicle" fx:id="vehicleCol" prefWidth="120"/>
+            <TableColumn text="Provider" fx:id="providerCol" prefWidth="150"/>
+            <TableColumn text="Start Date" fx:id="startDateCol" prefWidth="100"/>
+            <TableColumn text="End Date" fx:id="endDateCol" prefWidth="100"/>
+            <TableColumn text="Premium (SGD)" fx:id="premiumCol" prefWidth="100"/>
+            <TableColumn text="Coverage" fx:id="coverageCol" prefWidth="150"/>
+            <TableColumn text="Status" fx:id="statusCol" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button text="Add Insurance" onAction="#handleAddInsurance" styleClass="button-success"/>
+        <Button text="Edit Insurance" onAction="#handleEditInsurance" styleClass="button-info"/>
+        <Button text="Delete Insurance" onAction="#handleDeleteInsurance" styleClass="button-danger"/>
+        <Button text="View Expired" onAction="#handleViewExpired" styleClass="button-warning"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="button"/>
+    </HBox>
+</VBox>
