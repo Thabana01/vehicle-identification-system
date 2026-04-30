@@ -57,11 +57,14 @@ public class CustomerQueryController implements Initializable {
     // Response error label
     @FXML private Label responseError;
 
-    // Delete buttons
+    // Action Buttons
     @FXML private Button deleteMyQueryButton;
     @FXML private Button deletePendingButton;
     @FXML private Button submitButton;
     @FXML private Button respondButton;
+    @FXML private Button editQueryButton;
+    @FXML private Button reopenQueryButton;
+    @FXML private Button deleteOldQueriesButton;
 
     private CustomerQueryDAO customerQueryDAO;
     private VehicleDAO vehicleDAO;
@@ -204,6 +207,7 @@ public class CustomerQueryController implements Initializable {
             List<CustomerQuery> queries = customerQueryDAO.getAllQueries();
             queryList = FXCollections.observableArrayList(queries);
             queryTable.setItems(queryList);
+            System.out.println("Loaded " + queries.size() + " queries");
         } catch (SQLException e) {
             AlertUtil.showError("Error", "Failed to load queries: " + e.getMessage());
         }
@@ -214,6 +218,7 @@ public class CustomerQueryController implements Initializable {
             List<CustomerQuery> pending = customerQueryDAO.getPendingQueries();
             pendingList = FXCollections.observableArrayList(pending);
             pendingTable.setItems(pendingList);
+            System.out.println("Loaded " + pending.size() + " pending queries");
         } catch (SQLException e) {
             AlertUtil.showError("Error", "Failed to load pending queries: " + e.getMessage());
         }
@@ -364,8 +369,71 @@ public class CustomerQueryController implements Initializable {
         }
     }
 
-    // ==================== DELETE QUERY METHODS ====================
+    // ==================== EDIT QUERY METHOD (UPDATE) ====================
+    @FXML
+    private void handleEditQuery() {
+        if (selectedMyQuery == null) {
+            AlertUtil.showWarning("No Selection", "Please select a query to edit");
+            return;
+        }
 
+        TextInputDialog dialog = new TextInputDialog(selectedMyQuery.getQueryText());
+        dialog.setTitle("Edit Query");
+        dialog.setHeaderText("Edit your query");
+        dialog.setContentText("Update your question:");
+
+        dialog.showAndWait().ifPresent(newText -> {
+            if (newText.trim().isEmpty()) {
+                AlertUtil.showWarning("Validation", "Query text cannot be empty");
+                return;
+            }
+            if (newText.length() < 10) {
+                AlertUtil.showWarning("Validation", "Query must be at least 10 characters");
+                return;
+            }
+            try {
+                customerQueryDAO.updateQueryText(selectedMyQuery.getQueryId(), newText);
+                loadQueries();
+                loadPendingQueries();
+                AlertUtil.showInfo("Success", "Query updated successfully!");
+            } catch (SQLException e) {
+                AlertUtil.showError("Error", "Failed to update query: " + e.getMessage());
+            }
+        });
+    }
+
+    // ==================== REOPEN QUERY METHOD (UPDATE) ====================
+    @FXML
+    private void handleReopenQuery() {
+        if (selectedQuery == null) {
+            AlertUtil.showWarning("No Selection", "Please select a resolved query to reopen");
+            return;
+        }
+
+        if ("PENDING".equals(selectedQuery.getStatus())) {
+            AlertUtil.showWarning("Already Pending", "This query is already pending");
+            return;
+        }
+
+        if (AlertUtil.showConfirmation("Confirm Reopen", "Reopen this query?\n\n" +
+                "Customer: " + selectedQuery.getCustomerName() + "\n" +
+                "Query: " + selectedQuery.getQueryText())) {
+            try {
+                customerQueryDAO.reopenQuery(selectedQuery.getQueryId());
+                loadQueries();
+                loadPendingQueries();
+                AlertUtil.showInfo("Success", "Query reopened successfully!");
+
+                selectedQuery = null;
+                selectedQueryArea.clear();
+                responseArea.clear();
+            } catch (SQLException e) {
+                AlertUtil.showError("Error", "Failed to reopen query: " + e.getMessage());
+            }
+        }
+    }
+
+    // ==================== DELETE MY QUERY METHOD ====================
     @FXML
     private void handleDeleteMyQuery() {
         if (selectedMyQuery == null) {
@@ -395,6 +463,7 @@ public class CustomerQueryController implements Initializable {
         }
     }
 
+    // ==================== DELETE PENDING QUERY METHOD (Admin) ====================
     @FXML
     private void handleDeletePendingQuery() {
         if (selectedQuery == null) {
@@ -428,6 +497,22 @@ public class CustomerQueryController implements Initializable {
         }
     }
 
+    // ==================== DELETE OLD QUERIES METHOD (Admin) ====================
+    @FXML
+    private void handleDeleteOldQueries() {
+        if (AlertUtil.showConfirmation("Confirm Delete", "Delete all resolved queries older than 30 days?")) {
+            try {
+                int deleted = customerQueryDAO.deleteOldResolvedQueries(LocalDate.now().minusDays(30));
+                loadQueries();
+                loadPendingQueries();
+                AlertUtil.showInfo("Success", deleted + " old queries deleted successfully!");
+            } catch (SQLException e) {
+                AlertUtil.showError("Error", "Failed to delete old queries: " + e.getMessage());
+            }
+        }
+    }
+
+    // ==================== SEARCH METHODS ====================
     @FXML
     private void handleSearch() {
         String searchTerm = searchField.getText().trim();
@@ -443,6 +528,12 @@ public class CustomerQueryController implements Initializable {
         } catch (SQLException e) {
             AlertUtil.showError("Search Error", "Failed to search: " + e.getMessage());
         }
+    }
+
+    @FXML
+    private void handleClearSearch() {
+        searchField.clear();
+        loadQueries();
     }
 
     @FXML

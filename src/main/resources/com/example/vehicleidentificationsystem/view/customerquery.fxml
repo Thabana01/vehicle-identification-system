@@ -17,20 +17,25 @@
             <GridPane hgap="15" vgap="15" style="-fx-padding: 20;">
                 <Label text="Select Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <ComboBox fx:id="vehicleCombo" promptText="Select Vehicle" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300"/>
+                <Label fx:id="vehicleError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="0" visible="false"/>
 
                 <Label text="Customer Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                 <TextField fx:id="customerNameField" promptText="Enter your name" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300"/>
+                <Label fx:id="nameError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="1" visible="false"/>
 
                 <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                 <TextField fx:id="emailField" promptText="Enter your email" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300"/>
+                <Label fx:id="emailError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="2" visible="false"/>
 
                 <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                 <TextField fx:id="phoneField" promptText="Enter your phone" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+                <Label fx:id="phoneError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="3" visible="false"/>
 
                 <Label text="Your Query:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
                 <TextArea fx:id="queryArea" promptText="Describe your question or concern..." GridPane.columnIndex="1" GridPane.rowIndex="4" prefHeight="100" prefWidth="300"/>
+                <Label fx:id="queryError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="4" visible="false"/>
 
-                <Button text="Submit Query" onAction="#handleSubmitQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="5" maxWidth="200"/>
+                <Button fx:id="submitButton" text="Submit Query" onAction="#handleSubmitQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="5" maxWidth="200"/>
             </GridPane>
         </VBox>
     </Tab>
@@ -43,12 +48,13 @@
             <HBox spacing="10">
                 <TextField fx:id="searchField" promptText="Search by vehicle or query..." HBox.hgrow="ALWAYS"/>
                 <Button text="Search" onAction="#handleSearch" styleClass="button-info"/>
+                <Button text="Clear" onAction="#handleClearSearch" styleClass="button"/>
                 <Button text="Refresh" onAction="#handleRefresh" styleClass="button-success"/>
             </HBox>
 
             <!-- Queries Table -->
             <Label text="Your Queries Status" styleClass="label-subtitle"/>
-            <TableView fx:id="queryTable" prefHeight="400" VBox.vgrow="ALWAYS">
+            <TableView fx:id="queryTable" prefHeight="350" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn text="Date" fx:id="dateCol" prefWidth="100"/>
                     <TableColumn text="Vehicle" fx:id="vehicleCol" prefWidth="120"/>
@@ -57,6 +63,12 @@
                     <TableColumn text="Status" fx:id="statusCol" prefWidth="100"/>
                 </columns>
             </TableView>
+
+            <!-- CRUD Action Buttons for My Queries -->
+            <HBox spacing="10">
+                <Button fx:id="editQueryButton" text="Edit Query" onAction="#handleEditQuery" styleClass="button-info"/>
+                <Button fx:id="deleteMyQueryButton" text="Delete Query" onAction="#handleDeleteMyQuery" styleClass="button-danger"/>
+            </HBox>
         </VBox>
     </Tab>
 
@@ -85,10 +97,18 @@
 
                     <Label text="Response:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                     <TextArea fx:id="responseArea" promptText="Enter your response here..." prefHeight="80" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label fx:id="responseError" style="-fx-text-fill: #c0392b; -fx-font-size: 10px;" GridPane.columnIndex="2" GridPane.rowIndex="1" visible="false"/>
 
-                    <Button text="Send Response" onAction="#handleRespondToQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="200"/>
+                    <Button fx:id="respondButton" text="Send Response" onAction="#handleRespondToQuery" styleClass="button-success" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="200"/>
                 </GridPane>
             </TitledPane>
+
+            <!-- CRUD Action Buttons for Admin -->
+            <HBox spacing="10">
+                <Button fx:id="reopenQueryButton" text="Reopen Query" onAction="#handleReopenQuery" styleClass="button-warning"/>
+                <Button fx:id="deletePendingButton" text="Delete Query" onAction="#handleDeletePendingQuery" styleClass="button-danger"/>
+                <Button fx:id="deleteOldQueriesButton" text="Delete Old Queries (30+ days)" onAction="#handleDeleteOldQueries" styleClass="button"/>
+            </HBox>
         </VBox>
     </Tab>
 </TabPane>
